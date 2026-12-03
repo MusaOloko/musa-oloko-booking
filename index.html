@@ -59,6 +59,15 @@ textarea{resize:vertical;min-height:70px}
 .acct{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:700;letter-spacing:3px}
 .bk{color:var(--muted);font-size:15px;margin-top:2px}
 .close{text-align:center;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;margin:26px 0 0;color:var(--ink)}
+.fee{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-top:16px}
+.fee div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fee div:last-child{border-bottom:0}
+.fee span{color:var(--muted)}
+.fee b{text-align:right}
+#fee{color:var(--rust);font-size:20px}
+.rcpt{margin-top:18px}
+.rcpt input{padding:10px}
+.alert{background:rgba(232,163,61,.15);border:1.5px solid var(--amber);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin-top:8px}
 .hide{display:none}
 footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:28px}
 </style>
@@ -82,7 +91,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
       <div><b>MUSA OLOKO</b><span>TRANSPORTATION STRATEGIST</span></div>
     </div>
     <h1>Book your seat.<br><em>Travel back home.</em></h1>
-    <p>Safe journeys. Happy reunions. Merry Christmas.</p>
+    <p>MUSA OLOKO TRANSPORT is back this December. Your safe transport 🎉❤️</p>
     <div class="date">📅 STARTING FROM 10TH DECEMBER</div>
   </div>
 </header>
@@ -94,8 +103,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
       <label for="name">Full name</label>
       <input id="name" autocomplete="name" placeholder="e.g. Adeleke Musa" required>
 
-      <label for="phone">Phone number (WhatsApp)</label>
-      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0904 686 0496" required>
+      <label for="phone">Active phone number (calling line)</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0801 234 5678" required>
+      <div class="alert">📞 Please drop an <b>active number</b>, preferably your <b>calling line</b>. <b>Do not put your phone on DND (Do Not Disturb)</b> during the travel period, so we can always reach you.</div>
 
       <label>Where are you travelling to?</label>
       <div class="chips" id="chips" role="group" aria-label="Destination"></div>
@@ -121,22 +131,39 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
       <div class="err" id="eForm"></div>
       <button class="btn" type="submit">Continue →</button>
     </form>
-    <p class="note">Pick-up: Oye campus – Falex, beside General Hospital. Ikole campus – School Gate. Your booking is sent to MUSA OLOKO on WhatsApp, and your seat is confirmed once you pay and we reply.</p>
+    <p class="note">Pick-up: Oye campus – Falex, beside General Hospital. Ikole campus – School Gate. A booking fee of ₦3,000 per seat secures your seat, and you pay the balance in cash at the pick-up point. Your booking is sent to MUSA OLOKO on WhatsApp, and your seat is confirmed once we confirm your payment.</p>
   </section>
 
   <section class="card hide" id="doneCard" style="margin-top:20px">
     <h2>Check your booking</h2>
     <div class="sum" id="sum"></div>
+    <div class="fee"><div><span>Booking fee to pay now</span><b id="fee">₦3,000</b></div><div><span>Balance</span><b>Cash at pick-up point</b></div></div>
     <div class="bank">
-      <h3>PAY TO CONFIRM YOUR SEAT</h3>
+      <h3>PAY THE BOOKING FEE TO CONFIRM YOUR SEAT</h3>
       <div class="acct" id="acct">8159626025</div>
       <div class="bk">Opay · Adeleke</div>
       <button class="btn ghost" id="copy" type="button">Copy account number</button>
       <p class="note" style="margin-bottom:0">Put your full name in the transfer remark, then send your proof of payment on WhatsApp.</p>
     </div>
+    <div class="alert" style="margin-top:16px">📞 Keep your calling line active. <b>DND is not allowed during the travel period</b>, so you are never unreachable.</div>
+    <div class="rcpt">
+      <label for="receipt">Already paid? Attach your receipt (optional)</label>
+      <input id="receipt" type="file" accept="image/*,application/pdf">
+      <div class="note" id="rname" style="margin-top:8px"></div>
+    </div>
+    <button class="btn" id="share" type="button" style="display:none">Share booking + receipt</button>
     <a class="btn wa" id="wa" target="_blank" rel="noopener">Send booking on WhatsApp</a>
+    <p class="note">WhatsApp links cannot carry a file. Tap <b>Share booking + receipt</b> and choose WhatsApp, then pick MUSA OLOKO’s chat. Or send your booking first, then attach your receipt in the chat.</p>
     <button class="btn ghost" id="edit" type="button">← Edit details</button>
     <p class="close" style="margin-top:20px">Thank you for choosing MUSA OLOKO. Safe journey home! 🚌</p>
+  </section>
+
+  <section class="card" style="margin-top:20px">
+    <h2>Join our WhatsApp groups</h2>
+    <p class="note" style="margin-top:0">Get updates, departure times and announcements. If a group is full, join the next one.</p>
+    <a class="btn wa" style="margin-top:10px" href="https://chat.whatsapp.com/F6g3hEzW1tR4uBgYttB5FR?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Join Group 1</a>
+    <a class="btn wa" style="margin-top:10px" href="https://chat.whatsapp.com/G2iEiuUKoM13NuxyWF7jzs?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Join Group 2</a>
+    <a class="btn wa" style="margin-top:10px" href="https://chat.whatsapp.com/GrC4A0r6pnREyKjmiNPihU?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Join Group 3</a>
   </section>
 
   <div class="call">Prefer to talk? Call to book
@@ -150,7 +177,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
 (function(){
   var PHONE="2349046860496";
   var ROUTES=["Lagos","Ikorodu","Ibadan","Akure","Oshogbo","Abeokuta","Sango"];
-  var dest="";
+  var dest="",lastMsg="";var FEE=3000;
+  var last=null,savedKey="";
+  var FORM="https://docs.google.com/forms/d/e/1FAIpQLSdO3BYvia_9Kz07-CsgmzUEVqVKHYWPQoaqtElPm9NR8TZBSw/formResponse";
   var $=function(id){return document.getElementById(id)};
   var chips=$("chips");
 
@@ -197,6 +226,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
     try{localStorage.setItem("mo_booker",JSON.stringify({n:n,p:p}))}catch(x){}
 
     var rows=[["Name",n],["Phone",p],["Route","To "+dest],["Pick-up",pk],["Date",nice(d)],["Seats",st]];
+    var total=FEE*parseInt(st,10),money="₦"+total.toLocaleString("en-NG");
+    $("fee").textContent=money;
+    rows.push(["Booking fee (pay now)",money],["Balance","Cash at pick-up point"]);
     if(nt)rows.push(["Note",nt]);
     var sum=$("sum");sum.innerHTML="";
     rows.forEach(function(r){
@@ -206,12 +238,42 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
 
     var msg="Hello MUSA OLOKO, I would like to book a seat.\n\n"+
       "Name: "+n+"\nPhone: "+p+"\nTravelling to: "+dest+"\nPick-up point: "+pk+
-      "\nTravel date: "+nice(d)+"\nNumber of seats: "+st+(nt?"\nNote: "+nt:"")+"\n\nThank you.";
-    $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+      "\nTravel date: "+nice(d)+"\nNumber of seats: "+st+"\nBooking fee to pay now: "+money+"\nBalance: cash at pick-up point"+(nt?"\nNote: "+nt:"")+"\n\nThank you.";
+    $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);lastMsg=msg;last={n:n,p:p,dest:dest,pk:pk,d:d,st:st,fee:total,nt:nt,key:msg};
 
     $("formCard").classList.add("hide");$("doneCard").classList.remove("hide");
     $("doneCard").scrollIntoView({block:"start"});
   });
+
+  function saveBooking(){
+    if(!last||savedKey===last.key)return;
+    savedKey=last.key;
+    var b=new URLSearchParams();
+    b.append("entry.1236576129",last.n);
+    b.append("entry.63974400",last.p);
+    b.append("entry.154435278",last.dest);
+    b.append("entry.858404714",last.pk);
+    b.append("entry.583781795",last.d);
+    b.append("entry.955127464",last.st);
+    b.append("entry.1530029673",String(last.fee));
+    b.append("entry.582324532",last.nt||"None");
+    try{fetch(FORM,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(e){}
+  }
+  $("wa").addEventListener("click",saveBooking);
+  $("share").addEventListener("click",saveBooking);
+
+  $("receipt").addEventListener("change",function(){
+    var fl=this.files&&this.files[0],sb=$("share"),rn=$("rname");
+    sb.style.display="none";rn.textContent="";
+    if(!fl)return;
+    rn.textContent="Selected: "+fl.name;
+    try{if(navigator.canShare&&navigator.canShare({files:[fl]}))sb.style.display="flex"}catch(e){}
+  });
+  $("share").onclick=function(){
+    var fl=$("receipt").files[0];
+    if(!fl)return;
+    try{navigator.share({files:[fl],text:lastMsg}).catch(function(){})}catch(e){}
+  };
 
   $("copy").onclick=function(){
     var b=$("copy"),num="8159626025";
