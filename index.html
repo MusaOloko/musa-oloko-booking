@@ -170,7 +170,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
     <a href="tel:+2349046860496">0904 686 0496</a>
   </div>
   <p class="close">Thank you for choosing MUSA OLOKO.<br>Safe journey home, and Merry Christmas! 🎄</p>
-  <footer>MUSA OLOKO · TRANSPORTATION STRATEGIST</footer>
+  <footer>MUSA OLOKO · TRANSPORTATION STRATEGIST<br><small>version 4</small></footer>
 </main>
 
 <script>
@@ -239,7 +239,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
     var msg="Hello MUSA OLOKO, I would like to book a seat.\n\n"+
       "Name: "+n+"\nPhone: "+p+"\nTravelling to: "+dest+"\nPick-up point: "+pk+
       "\nTravel date: "+nice(d)+"\nNumber of seats: "+st+"\nBooking fee to pay now: "+money+"\nBalance: cash at pick-up point"+(nt?"\nNote: "+nt:"")+"\n\nThank you.";
-    $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);lastMsg=msg;last={n:n,p:p,dest:dest,pk:pk,d:d,st:st,fee:total,nt:nt,key:msg};
+    $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);lastMsg=msg;last={n:n,p:p,dest:dest,pk:pk,d:d,st:st,fee:total,nt:nt,key:msg};saveBooking();
 
     $("formCard").classList.add("hide");$("doneCard").classList.remove("hide");
     $("doneCard").scrollIntoView({block:"start"});
