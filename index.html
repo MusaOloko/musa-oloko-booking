@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MUSA OLOKO – Book Your Seat</title>
+<meta name="claude:search" content="Seat booking page for MUSA OLOKO Transport, a Christmas travel service from Oye and Ikole campuses to Lagos, Ikorodu, Ibadan, Akure, Oshogbo, Abeokuta and Sango. Students choose a route, see the price, pay a booking fee or full fare, and send the booking on WhatsApp. Navy and amber design with a bus.">
 <style>
 :root{
   --bg:#F7F4EE;--card:#FFFFFF;--ink:#141F38;--muted:#5C6478;--line:#E2DCCD;--field:#FBF9F4;
-  --amber:#E8A33D;--rust:#D65A31;--navy:#141F38;--navy2:#22345C;--ok:#1F8A5B;
+  --amber:#E8A33D;--rust:#D65A31;--navy:#141F38;--navy2:#22345C;
   color-scheme:light;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
@@ -18,63 +19,73 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Helvetica,Arial,sans-serif;line-height:1.45}
-.wrap{max-width:560px;margin:0 auto;padding:0 18px 40px}
-.hero{background:linear-gradient(180deg,#0F1830,#22345C);color:#F7F4EE;padding:26px 18px 70px;position:relative;overflow:hidden}
-.hero .in{max-width:560px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:14px}
-.brand svg{width:64px;height:64px;flex:none}
-.brand b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:3px}
-.brand span{display:block;font-size:11px;letter-spacing:3px;color:var(--amber);font-weight:700}
-.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:40px;line-height:1.05;margin:26px 0 8px}
+.wrap{max-width:580px;margin:0 auto;padding:0 16px 40px}
+.hero{background:linear-gradient(180deg,#0B1226 0%,#1B2B52 100%);color:#F7F4EE;padding:22px 18px 22px;position:relative;overflow:hidden}
+.hero .in{max-width:580px;margin:0 auto;position:relative}
+.dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:58px;height:58px;flex:none}
+.brand b{display:block;font-family:Georgia,'Times New Roman',serif;font-size:22px;letter-spacing:3px}
+.brand span{display:block;font-size:10.5px;letter-spacing:3px;color:var(--amber);font-weight:700}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:42px;line-height:1.04;margin:22px 0 8px}
 .hero h1 em{color:var(--amber)}
 .hero p{margin:0;color:#D5DAE6;font-size:15px}
-.date{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--amber);color:#141F38;font-weight:700;border-radius:999px;padding:8px 16px;font-size:14px;letter-spacing:.5px}
-.dots{position:absolute;inset:0;pointer-events:none;opacity:.5}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:-44px;position:relative;box-shadow:0 12px 30px rgba(10,15,30,.18)}
-h2{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:0 0 14px}
-label{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;margin:14px 0 6px;color:var(--ink)}
+.date{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--amber);color:#141F38;font-weight:800;border-radius:999px;padding:8px 16px;font-size:13.5px;letter-spacing:.5px}
+.scene{display:block;width:100%;height:auto;margin-top:6px}
+.steps{display:flex;gap:8px;margin:-12px 0 0;position:relative;z-index:2}
+.steps div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center;font-size:12px;font-weight:700;color:var(--ink);box-shadow:0 6px 16px rgba(10,15,30,.18)}
+.steps i{display:block;font-style:normal;width:24px;height:24px;line-height:24px;margin:0 auto 4px;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--rust));color:#141F38;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:16px;position:relative;box-shadow:0 10px 26px rgba(10,15,30,.12)}
+h2{font-family:Georgia,'Times New Roman',serif;font-size:22px;margin:0 0 4px}
+h3.sec{font-size:12px;letter-spacing:2.5px;color:var(--rust);margin:20px 0 2px;font-weight:800}
+label{display:block;font-size:13px;font-weight:700;letter-spacing:.3px;margin:14px 0 6px}
 input,select,textarea{width:100%;font-size:16px;font-family:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,163,61,.25)}
-textarea{resize:vertical;min-height:70px}
+textarea{resize:vertical;min-height:66px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.chip{border:1.5px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{border:1.5px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:10px 15px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}
 .chip[aria-pressed="true"]{background:var(--navy);color:#F7F4EE;border-color:var(--amber)}
 :root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--amber);color:#141F38}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--amber);color:#141F38}}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;background:linear-gradient(90deg,var(--amber),var(--rust));color:#141F38}
+.alert{background:rgba(232,163,61,.15);border:1.5px solid var(--amber);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin-top:8px}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
+.price{background:linear-gradient(135deg,#141F38,#22345C);color:#F7F4EE;border-radius:18px;padding:14px 16px;margin-top:16px}
+.price .l{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:14.5px;color:#D5DAE6}
+.price .t{border-top:1px dashed rgba(247,244,238,.4);margin-top:6px;padding-top:10px;font-size:17px;font-weight:800;color:#F7F4EE}
+.price .t b{color:var(--amber);font-size:24px;font-family:Georgia,'Times New Roman',serif}
+.pay{display:grid;gap:10px;margin-top:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);background:var(--field);border-radius:16px;padding:13px 14px;cursor:pointer}
+.opt input{width:22px;height:22px;margin:2px 0 0;accent-color:#D65A31;flex:none;padding:0}
+.opt b{display:block;font-size:15.5px}
+.opt span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.opt:has(input:checked){border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,163,61,.22)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:20px;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:800;cursor:pointer;text-decoration:none;font-family:inherit;background:linear-gradient(90deg,var(--amber),var(--rust));color:#141F38}
 .btn.wa{background:#25D366;color:#06301A}
 .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);margin-top:12px}
-.err{color:#D14343;font-size:13px;margin-top:6px;display:none}
-.sum{background:var(--field);border:1px dashed var(--amber);border-radius:16px;padding:14px 16px;margin:6px 0 0}
-.sum div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.err{color:#D14343;font-size:13.5px;margin-top:8px;display:none;font-weight:700}
+.sum{background:var(--field);border:1px dashed var(--amber);border-radius:16px;padding:6px 16px;margin:10px 0 0}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .sum div:last-child{border-bottom:0}
 .sum span{color:var(--muted)}
 .sum b{text-align:right}
+.bank{background:var(--field);border:1.5px dashed var(--amber);border-radius:16px;padding:18px 16px;margin-top:16px;text-align:center}
+.bank h3{margin:0 0 6px;font-size:13px;letter-spacing:2px;color:var(--rust)}
+.bank .amt{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:700;color:var(--rust)}
+.acct{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:700;letter-spacing:3px;margin-top:6px}
+.bk{color:var(--muted);font-size:15px;margin-top:2px}
 .note{font-size:13px;color:var(--muted);margin-top:14px}
 .call{text-align:center;margin-top:22px;color:var(--muted);font-size:14px}
-.call a{color:var(--rust);font-weight:700;text-decoration:none;font-size:18px;display:block;margin-top:4px}
-.bank{background:var(--field);border:1.5px dashed var(--amber);border-radius:16px;padding:18px 16px;margin-top:16px;text-align:center}
-.bank h3{margin:0 0 8px;font-size:13px;letter-spacing:2px;color:var(--rust)}
-.acct{font-family:Georgia,'Times New Roman',serif;font-size:34px;font-weight:700;letter-spacing:3px}
-.bk{color:var(--muted);font-size:15px;margin-top:2px}
-.close{text-align:center;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;margin:26px 0 0;color:var(--ink)}
-.fee{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin-top:16px}
-.fee div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-.fee div:last-child{border-bottom:0}
-.fee span{color:var(--muted)}
-.fee b{text-align:right}
-#fee{color:var(--rust);font-size:20px}
-.rcpt{margin-top:18px}
-.rcpt input{padding:10px}
-.alert{background:rgba(232,163,61,.15);border:1.5px solid var(--amber);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin-top:8px}
+.call a{color:var(--rust);font-weight:800;text-decoration:none;font-size:20px;display:block;margin-top:4px}
+.close{text-align:center;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:18px;margin:26px 0 0}
+.rcpt{margin-top:18px}.rcpt input{padding:10px}
 .hide{display:none}
-footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:28px}
+footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:22px}
 </style>
 </head>
 <body>
 <header class="hero">
-  <svg class="dots" width="100%" height="100%" aria-hidden="true"><circle cx="12%" cy="20%" r="3" fill="#fff" opacity=".6"/><circle cx="78%" cy="14%" r="4" fill="#fff" opacity=".5"/><circle cx="90%" cy="52%" r="3" fill="#fff" opacity=".6"/><circle cx="55%" cy="70%" r="2" fill="#fff" opacity=".7"/><circle cx="30%" cy="60%" r="2" fill="#fff" opacity=".5"/></svg>
+  <svg class="dots" aria-hidden="true"><circle cx="10%" cy="14%" r="3" fill="#fff" opacity=".6"/><circle cx="80%" cy="10%" r="4" fill="#fff" opacity=".5"/><circle cx="92%" cy="38%" r="3" fill="#fff" opacity=".6"/><circle cx="58%" cy="52%" r="2" fill="#fff" opacity=".7"/><circle cx="26%" cy="46%" r="2" fill="#fff" opacity=".5"/><circle cx="70%" cy="30%" r="2" fill="#fff" opacity=".6"/></svg>
   <div class="in">
     <div class="brand">
       <svg viewBox="-340 -340 680 680" aria-label="MUSA OLOKO logo">
@@ -93,36 +104,69 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
     <h1>Book your seat.<br><em>Travel back home.</em></h1>
     <p>MUSA OLOKO TRANSPORT is back this December. Your safe transport 🎉❤️</p>
     <div class="date">📅 STARTING FROM 10TH DECEMBER</div>
+    <svg class="scene" viewBox="0 0 560 190" aria-hidden="true">
+      <defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A33D"/><stop offset="1" stop-color="#D65A31"/></linearGradient></defs>
+      <g fill="#0B1226"><path d="M20 160L20 118L44 100L68 118L68 160Z"/><path d="M80 160L80 108L110 86L140 108L140 160Z"/><path d="M430 160L430 112L458 92L486 112L486 160Z"/><path d="M498 160L498 124L520 108L542 124L542 160Z"/></g>
+      <g fill="#E8A33D"><rect x="40" y="128" width="8" height="11" rx="2"/><rect x="106" y="120" width="8" height="11" rx="2"/><rect x="454" y="124" width="8" height="11" rx="2"/><rect x="516" y="132" width="8" height="11" rx="2"/></g>
+      <rect x="0" y="158" width="560" height="32" fill="#0B1226"/>
+      <g stroke="#F7F4EE" stroke-width="4" stroke-linecap="round" opacity=".55"><line x1="20" y1="174" x2="70" y2="174"/><line x1="120" y1="174" x2="170" y2="174"/><line x1="220" y1="174" x2="270" y2="174"/><line x1="330" y1="174" x2="380" y2="174"/><line x1="440" y1="174" x2="490" y2="174"/></g>
+      <g transform="translate(280,98) scale(.66)">
+        <g stroke="#E8A33D" stroke-width="10" stroke-linecap="round" opacity=".8"><line x1="-300" y1="-30" x2="-228" y2="-30"/><line x1="-285" y1="20" x2="-230" y2="20"/><line x1="-265" y1="62" x2="-228" y2="62"/></g>
+        <path d="M-190 30Q-190 -70 -160 -80L130 -80Q175 -80 185 -35L190 60Q190 78 172 78L-172 78Q-190 78 -190 60Z" fill="url(#bg2)"/>
+        <path d="M-160 -80L130 -80Q175 -80 185 -35L-190 -35Q-188 -68 -160 -80Z" fill="#F7F4EE" opacity=".16"/>
+        <g fill="#141F38"><rect x="-165" y="-58" width="60" height="42" rx="8"/><rect x="-92" y="-58" width="60" height="42" rx="8"/><rect x="-19" y="-58" width="60" height="42" rx="8"/><rect x="54" y="-58" width="55" height="42" rx="8"/><rect x="122" y="-58" width="45" height="42" rx="8"/></g>
+        <rect x="-70" y="0" width="140" height="34" rx="6" fill="#F7F4EE"/><text x="0" y="24" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#141F38">MO</text>
+        <circle cx="-115" cy="80" r="34" fill="#141F38"/><circle cx="-115" cy="80" r="14" fill="#F7F4EE"/><circle cx="115" cy="80" r="34" fill="#141F38"/><circle cx="115" cy="80" r="14" fill="#F7F4EE"/>
+        <path d="M62 -78Q70 -165 148 -155Q122 -128 150 -78Z" fill="#C8362B"/><rect x="52" y="-94" width="106" height="21" rx="10" fill="#F7F4EE"/><circle cx="150" cy="-155" r="14" fill="#F7F4EE"/>
+      </g>
+    </svg>
   </div>
 </header>
 
 <main class="wrap">
+  <div class="steps"><div><i>1</i>Your details</div><div><i>2</i>Pay</div><div><i>3</i>Send on WhatsApp</div></div>
+
   <section class="card" id="formCard">
     <h2>Seat booking</h2>
     <form id="f" novalidate>
+      <h3 class="sec">YOUR DETAILS</h3>
       <label for="name">Full name</label>
       <input id="name" autocomplete="name" placeholder="e.g. Adeleke Musa" required>
-
       <label for="phone">Active phone number (calling line)</label>
       <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0801 234 5678" required>
       <div class="alert">📞 Please drop an <b>active number</b>, preferably your <b>calling line</b>. <b>Do not put your phone on DND (Do Not Disturb)</b> during the travel period, so we can always reach you.</div>
 
+      <h3 class="sec">YOUR TRIP</h3>
       <label>Where are you travelling to?</label>
       <div class="chips" id="chips" role="group" aria-label="Destination"></div>
       <div class="err" id="eDest">Please choose your destination.</div>
 
       <label for="pickup">Pick-up point</label>
-      <select id="pickup" required><option value="">Choose your pick-up point</option><option>Oye campus – Falex, beside General Hospital</option><option>Ikole campus – School Gate</option></select>
+      <select id="pickup" required><option value="">Choose your pick-up point</option><option value="oye">Oye campus – Falex, beside General Hospital</option><option value="ikole">Ikole campus – School Gate</option></select>
+
+      <label for="stop">Your stop along the route (optional)</label>
+      <input id="stop" list="stops" placeholder="Choose or type your stop">
+      <datalist id="stops"></datalist>
+      <div class="hint" id="stopHint">Choose your town first to see the stops on that route.</div>
 
       <div class="row">
-        <div>
-          <label for="date">Travel date</label>
-          <input id="date" type="date" required>
-        </div>
-        <div>
-          <label for="seats">Seats</label>
-          <select id="seats"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
-        </div>
+        <div><label for="date">Travel date</label><input id="date" type="date" required></div>
+        <div><label for="seats">Seats</label><select id="seats"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <div class="hint hide" id="closeHint"></div>
+
+      <div class="price hide" id="priceBox">
+        <div class="l"><span>Price per seat</span><b id="pSeat"></b></div>
+        <div class="l"><span>Seats</span><b id="pSeats"></b></div>
+        <div class="l t"><span>Total fare</span><b id="pTotal"></b></div>
+      </div>
+      <div class="hint" id="priceHint">Choose your town and pick-up point to see your price.</div>
+      <div class="hint">Prices are not constant. Always verify the current price before booking.</div>
+
+      <h3 class="sec">HOW WILL YOU PAY?</h3>
+      <div class="pay">
+        <label class="opt"><input type="radio" name="pay" value="booking" checked><div><b>Booking payment</b><span id="oBook">Pay ₦3,000 per seat now. Balance in cash at the pick-up point.</span></div></label>
+        <label class="opt"><input type="radio" name="pay" value="full"><div><b>Full payment</b><span id="oFull">Pay the whole fare now. Nothing to pay at pick-up.</span></div></label>
       </div>
 
       <label for="note">Note (optional)</label>
@@ -131,15 +175,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
       <div class="err" id="eForm"></div>
       <button class="btn" type="submit">Continue →</button>
     </form>
-    <p class="note">Pick-up: Oye campus – Falex, beside General Hospital. Ikole campus – School Gate. A booking fee of ₦3,000 per seat secures your seat, and you pay the balance in cash at the pick-up point. Your booking is sent to MUSA OLOKO on WhatsApp, and your seat is confirmed once we confirm your payment.</p>
+    <p class="note">Your seat is confirmed once we confirm your payment. Pick-up: Oye campus – Falex, beside General Hospital. Ikole campus – School Gate.</p>
   </section>
 
-  <section class="card hide" id="doneCard" style="margin-top:20px">
+  <section class="card hide" id="doneCard">
     <h2>Check your booking</h2>
     <div class="sum" id="sum"></div>
-    <div class="fee"><div><span>Booking fee to pay now</span><b id="fee">₦3,000</b></div><div><span>Balance</span><b>Cash at pick-up point</b></div></div>
     <div class="bank">
-      <h3>PAY THE BOOKING FEE TO CONFIRM YOUR SEAT</h3>
+      <h3>AMOUNT TO PAY NOW</h3>
+      <div class="amt" id="amt"></div>
+      <div class="bk">Send it to</div>
       <div class="acct" id="acct">8159626025</div>
       <div class="bk">Opay · Adeleke</div>
       <button class="btn ghost" id="copy" type="button">Copy account number</button>
@@ -158,7 +203,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
     <p class="close" style="margin-top:20px">Thank you for choosing MUSA OLOKO. Safe journey home! 🚌</p>
   </section>
 
-  <section class="card" style="margin-top:20px">
+  <section class="card">
     <h2>Join our WhatsApp groups</h2>
     <p class="note" style="margin-top:0">Get updates, departure times and announcements. If a group is full, join the next one.</p>
     <a class="btn wa" style="margin-top:10px" href="https://chat.whatsapp.com/F6g3hEzW1tR4uBgYttB5FR?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Join Group 1</a>
@@ -166,42 +211,76 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
     <a class="btn wa" style="margin-top:10px" href="https://chat.whatsapp.com/GrC4A0r6pnREyKjmiNPihU?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener">Join Group 3</a>
   </section>
 
-  <div class="call">Prefer to talk? Call to book
-    <a href="tel:+2349046860496">0904 686 0496</a>
-  </div>
+  <div class="call">Prefer to talk? Call to book <a href="tel:+2349046860496">0904 686 0496</a></div>
   <p class="close">Thank you for choosing MUSA OLOKO.<br>Safe journey home, and Merry Christmas! 🎄</p>
-  <footer>MUSA OLOKO · TRANSPORTATION STRATEGIST<br><small>version 4</small></footer>
+  <footer>MUSA OLOKO · TRANSPORTATION STRATEGIST<br><small>version 5</small></footer>
 </main>
 
 <script>
 (function(){
-  var PHONE="2349046860496";
-  var ROUTES=["Lagos","Ikorodu","Ibadan","Akure","Oshogbo","Abeokuta","Sango"];
-  var dest="",lastMsg="";var FEE=3000;
-  var last=null,savedKey="";
-  var FORM="https://docs.google.com/forms/d/e/1FAIpQLSdO3BYvia_9Kz07-CsgmzUEVqVKHYWPQoaqtElPm9NR8TZBSw/formResponse";
-  var $=function(id){return document.getElementById(id)};
-  var chips=$("chips");
+  // ====== SETTINGS (the owner can ask Claude to change these) ======
+  var CFG={
+    PHONE:"2349046860496",
+    FEE:3000,                 // booking fee per seat (naira)
+    CLOSE_AT:"",              // daily booking deadline, e.g. "18:00". Leave "" to switch it off
+    CLOSE_DAYS_BEFORE:1,      // 1 = bookings for a day close the day before. 0 = same day
+    FORM:"https://docs.google.com/forms/d/e/1FAIpQLSdO3BYvia_9Kz07-CsgmzUEVqVKHYWPQoaqtElPm9NR8TZBSw/formResponse",
+    START:"2026-12-10"
+  };
+  var PRICES={
+    oye:{Lagos:14000,Ibadan:11500,Ikorodu:14500,Sango:17500,Abeokuta:16500,Oshogbo:6500,Akure:6500},
+    ikole:{Lagos:15000,Ibadan:12500,Ikorodu:15500,Sango:18500,Abeokuta:17500,Oshogbo:7500,Akure:7500}
+  };
+  var STOPS={
+    Lagos:["Berger","Mowe","Ibafo","Shimawa","Ojota"],
+    Ikorodu:["Sagamu","Ijebu Ode","Sabo","Ogere"],
+    Ibadan:["Iwo Road","Brewery","Ikire","Gbogon"],
+    Abeokuta:["Interchange","Kuto"]
+  };
+  var CAMPUS={oye:"Oye campus – Falex, beside General Hospital",ikole:"Ikole campus – School Gate"};
+  var FORMTXT={oye:"Oye campus beside general hospital",ikole:"Ikole campus school gate"};
+  // ================================================================
 
-  ROUTES.forEach(function(r){
+  var dest="",lastMsg="",last=null,savedKey="";
+  var $=function(id){return document.getElementById(id)};
+  var naira=function(n){return "₦"+Number(n).toLocaleString("en-NG")};
+  var pad=function(n){return (n<10?"0":"")+n};
+
+  var chips=$("chips");
+  Object.keys(PRICES.oye).forEach(function(r){
     var b=document.createElement("button");
     b.type="button";b.className="chip";b.textContent=r;b.setAttribute("aria-pressed","false");
     b.onclick=function(){
       dest=r;
       Array.prototype.forEach.call(chips.children,function(c){c.setAttribute("aria-pressed",c===b?"true":"false")});
       $("eDest").style.display="none";
+      var dl=$("stops");dl.innerHTML="";
+      var list=STOPS[r]||[];
+      list.forEach(function(s){var o=document.createElement("option");o.value=s;dl.appendChild(o)});
+      $("stopHint").textContent=list.length?"Stops on this route: "+list.join(", ")+", or type your own stop.":"Type your stop if you have one.";
+      update();
     };
     chips.appendChild(b);
   });
 
-  // date: not earlier than 10 Dec 2026 or today
-  var pad=function(n){return (n<10?"0":"")+n};
   var t=new Date();
   var today=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
-  var min=today>"2026-12-10"?today:"2026-12-10";
+  var min=today>CFG.START?today:CFG.START;
   $("date").min=min;$("date").value=min;
 
-  // remember name/phone on this device (optional convenience)
+  if(CFG.CLOSE_AT){
+    var h=CFG.CLOSE_AT.split(":"),hh=parseInt(h[0],10),mm=parseInt(h[1]||"0",10);
+    var ap=hh>=12?"PM":"AM",h12=hh%12===0?12:hh%12;
+    $("closeHint").textContent="Bookings for each travel day close at "+h12+":"+pad(mm)+" "+ap+(CFG.CLOSE_DAYS_BEFORE?" the day before.":" on the day.");
+    $("closeHint").classList.remove("hide");
+  }
+  function isClosed(d){
+    if(!CFG.CLOSE_AT)return false;
+    var p=d.split("-"),h=CFG.CLOSE_AT.split(":");
+    var close=new Date(+p[0],+p[1]-1,+p[2]-CFG.CLOSE_DAYS_BEFORE,+h[0],+(h[1]||0));
+    return new Date()>close;
+  }
+
   try{
     var s=JSON.parse(localStorage.getItem("mo_booker")||"null");
     if(s){$("name").value=s.n||"";$("phone").value=s.p||"";}
@@ -212,34 +291,60 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
     catch(e){return d}
   }
 
+  function calc(){
+    var campus=$("pickup").value;
+    if(!dest||!campus)return null;
+    var seats=parseInt($("seats").value,10),per=PRICES[campus][dest],total=per*seats,book=Math.min(CFG.FEE*seats,total);
+    return {per:per,seats:seats,total:total,book:book,bal:total-book};
+  }
+  function update(){
+    var c=calc(),box=$("priceBox");
+    if(!c){box.classList.add("hide");$("priceHint").classList.remove("hide");return}
+    $("pSeat").textContent=naira(c.per);$("pSeats").textContent=c.seats;$("pTotal").textContent=naira(c.total);
+    box.classList.remove("hide");$("priceHint").classList.add("hide");
+    $("oBook").textContent="Pay "+naira(c.book)+" now ("+naira(CFG.FEE)+" per seat). Balance "+naira(c.bal)+" in cash at the pick-up point.";
+    $("oFull").textContent="Pay the whole fare, "+naira(c.total)+", now. Nothing to pay at pick-up.";
+  }
+  $("pickup").addEventListener("change",update);
+  $("seats").addEventListener("change",update);
+  update();
+
   $("f").addEventListener("submit",function(e){
     e.preventDefault();
-    var n=$("name").value.trim(),p=$("phone").value.trim(),pk=$("pickup").value.trim(),d=$("date").value,
-        st=$("seats").value,nt=$("note").value.trim(),err=$("eForm");
+    var n=$("name").value.trim(),p=$("phone").value.trim(),campus=$("pickup").value,d=$("date").value,
+        st=$("seats").value,nt=$("note").value.trim(),stop=$("stop").value.trim(),err=$("eForm");
     err.style.display="none";
     if(!dest){$("eDest").style.display="block";$("eDest").scrollIntoView({block:"center"});return}
     var digits=p.replace(/\D/g,"");
-    if(!n||!pk||!d){err.textContent="Please fill in all the required fields.";err.style.display="block";return}
-    if(digits.length<10){err.textContent="Please enter a valid phone number.";err.style.display="block";return}
-    if(d<min){err.textContent="Bookings start from 10th December.";err.style.display="block";return}
+    function bad(m){err.textContent=m;err.style.display="block";err.scrollIntoView({block:"center"})}
+    if(!n||!campus||!d){bad("Please fill in all the required fields.");return}
+    if(digits.length<10){bad("Please enter a valid phone number.");return}
+    if(d<min){bad("Bookings start from 10th December.");return}
+    if(isClosed(d)){bad("Bookings for this date have closed. Please choose a later date or call 0904 686 0496.");return}
+    var c=calc(),pay=document.querySelector('input[name="pay"]:checked').value,
+        now=pay==="full"?c.total:c.book,bal=c.total-now,label=pay==="full"?"Full payment":"Booking payment";
 
     try{localStorage.setItem("mo_booker",JSON.stringify({n:n,p:p}))}catch(x){}
 
-    var rows=[["Name",n],["Phone",p],["Route","To "+dest],["Pick-up",pk],["Date",nice(d)],["Seats",st]];
-    var total=FEE*parseInt(st,10),money="₦"+total.toLocaleString("en-NG");
-    $("fee").textContent=money;
-    rows.push(["Booking fee (pay now)",money],["Balance","Cash at pick-up point"]);
+    var rows=[["Name",n],["Phone",p],["Route","To "+dest],["Your stop",stop||"Not stated"],["Pick-up",CAMPUS[campus]],["Date",nice(d)],["Seats",st],
+      ["Total fare",naira(c.total)],["Payment option",label],["Pay now",naira(now)],["Balance",bal>0?naira(bal)+" cash at pick-up":"None"]];
     if(nt)rows.push(["Note",nt]);
     var sum=$("sum");sum.innerHTML="";
     rows.forEach(function(r){
       var div=document.createElement("div"),a=document.createElement("span"),b=document.createElement("b");
       a.textContent=r[0];b.textContent=r[1];div.appendChild(a);div.appendChild(b);sum.appendChild(div);
     });
+    $("amt").textContent=naira(now);
 
     var msg="Hello MUSA OLOKO, I would like to book a seat.\n\n"+
-      "Name: "+n+"\nPhone: "+p+"\nTravelling to: "+dest+"\nPick-up point: "+pk+
-      "\nTravel date: "+nice(d)+"\nNumber of seats: "+st+"\nBooking fee to pay now: "+money+"\nBalance: cash at pick-up point"+(nt?"\nNote: "+nt:"")+"\n\nThank you.";
-    $("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);lastMsg=msg;last={n:n,p:p,dest:dest,pk:pk,d:d,st:st,fee:total,nt:nt,key:msg};saveBooking();
+      "Name: "+n+"\nPhone: "+p+"\nTravelling to: "+dest+"\nMy stop: "+(stop||"Not stated")+"\nPick-up point: "+CAMPUS[campus]+
+      "\nTravel date: "+nice(d)+"\nNumber of seats: "+st+"\nTotal fare: "+naira(c.total)+"\nPayment option: "+label+
+      "\nAmount paid now: "+naira(now)+"\nBalance: "+(bal>0?naira(bal)+" cash at pick-up":"None")+(nt?"\nNote: "+nt:"")+"\n\nThank you.";
+    $("wa").href="https://wa.me/"+CFG.PHONE+"?text="+encodeURIComponent(msg);
+    lastMsg=msg;
+    last={n:n,p:p,dest:dest,pk:campus,d:d,st:st,now:now,full:pay==="full",
+      note:"Stop: "+(stop||"not stated")+"; Total fare: "+naira(c.total)+"; Balance: "+(bal>0?naira(bal)+" cash at pick-up":"none")+(nt?"; "+nt:""),key:msg};
+    saveBooking();
 
     $("formCard").classList.add("hide");$("doneCard").classList.remove("hide");
     $("doneCard").scrollIntoView({block:"start"});
@@ -252,12 +357,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
     b.append("entry.1236576129",last.n);
     b.append("entry.63974400",last.p);
     b.append("entry.154435278",last.dest);
-    b.append("entry.858404714",last.pk.indexOf("Ikole")===0?"Ikole campus school gate":"Oye campus beside general hospital");
+    b.append("entry.858404714",FORMTXT[last.pk]);
     b.append("entry.583781795",last.d);
     b.append("entry.955127464",last.st);
-    b.append("entry.1530029673",String(last.fee));
-    b.append("entry.582324532",last.nt||"None");
-    try{fetch(FORM,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(e){}
+    b.append("entry.1530029673",String(last.now)+(last.full?" full payment":" booking payment"));
+    b.append("entry.582324532",last.note);
+    try{fetch(CFG.FORM,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(e){}
   }
   $("wa").addEventListener("click",saveBooking);
   $("share").addEventListener("click",saveBooking);
@@ -278,14 +383,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:2px;ma
   $("copy").onclick=function(){
     var b=$("copy"),num="8159626025";
     function done(){b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy account number"},2000)}
-    try{
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(done,function(){fb()});}
-      else{fb()}
-    }catch(e){fb()}
     function fb(){
       try{var ta=document.createElement("textarea");ta.value=num;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);done()}
       catch(e){b.textContent="Account: "+num}
     }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(done,fb)}
+      else{fb()}
+    }catch(e){fb()}
   };
 
   $("edit").onclick=function(){
